@@ -1,0 +1,22 @@
+SET SERVEROUTPUT ON;
+
+CREATE TABLE NEWSTAFF AS
+SELECT * FROM STAFF
+WHERE 1 = 2;
+
+CREATE OR REPLACE TRIGGER STAFF_INSERT
+AFTER INSERT ON STAFF
+FOR EACH ROW
+BEGIN
+    INSERT INTO NEWSTAFF
+    VALUES (
+        :NEW.SID,
+        :NEW.SName,
+        :NEW.Dno,
+        :NEW.Dname,
+        :NEW.Gender,
+        :NEW.Age,
+        :NEW.BasicPay
+    );
+END;
+/
